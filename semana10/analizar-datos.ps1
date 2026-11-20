@@ -17,7 +17,7 @@ $Registros = Get-Content -Path $Archivo | ForEach-Object {
 
 # Bash: cut -d' ' -f1 "$ARCHIVO" | sort | uniq -c | sort -nr| |head -n 5
 Write-Output "=== TOP 5 DIRECCIONES IP ==="
-$Registros | Group-Object -Property IP | Sort-Object -Property count -Descending | Select-Object -first 5 | ForEach-Object {
+$Registros | Group-Object -Property IP | Sort-Object -Property Count -Descending | Select-Object -first 5 | ForEach-Object {
     Write-Output ("{0,7} {1}" -f $_.Count, $_.Name)
 } 
 
@@ -27,5 +27,24 @@ Write-Output "=== CONTEO POR CODIGO  DE ESTADO ==="
 $Registros | Group-Object -Property Estado | Sort-Object -Property Name | ForEach-Object {
     Write-Output ("{0,7} {1}" -f $_.Count, $_.Name)
 }
+
+# Bash: grep '"500 ' "$ARCHIVO"
+Write-Output ""
+Write-Output "=== PETICIONES CON ERROR 500 ==="
+$Registros | Where-Object { $_.Estado -eq 500 } | ForEach-Object {
+    Write-Output $_.Linea
+}
+
+# Bash: cut -d'[' -f2 "$ARCHIVO" | cut -d':' -f2 | sort | uniq -c | sort -nr | head -n 1
+Write-Output ""
+Write-Output "=== HORA PICO ==="
+$Registros | ForEach-Object {
+    ($_.Fecha -split ':')[1]
+} | Group-Object | Sort-Object -Property Count -Descending | Select-object -First 1 | ForEach-Object {
+    Write-Output ("{0,7} {1}" -f $_.Count, $_.Name)
+}
+
   
+
+
 
