@@ -13,6 +13,8 @@ $Registros = Get-Content -Path $Archivo | ForEach-Object {
             Estado  = [int]$Matches[4]
             Bytes   = [int]$Matches[5]
             Linea   = $linea
+      }
+   }
 }
 
 # Bash: cut -d' ' -f1 "$ARCHIVO" | sort | uniq -c | sort -nr| |head -n 5
@@ -30,7 +32,7 @@ $Registros | Group-Object -Property Estado | Sort-Object -Property Name | ForEac
 
 # Bash: grep '"500 ' "$ARCHIVO"
 Write-Output ""
-Write-Output "=== PETICIONES CON ERROR 500 ==="
+Write-Output "=== LINEAS CON ERROR 500 ==="
 $Registros | Where-Object { $_.Estado -eq 500 } | ForEach-Object {
     Write-Output $_.Linea
 }
