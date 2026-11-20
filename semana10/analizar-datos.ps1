@@ -5,7 +5,7 @@ $Archivo = $args[0]
 
 $Registros = Get-Content -Path $Archivo | ForEach-Object {
     $linea = $_
-    if ($linea -match '^(\s+)\s+\S+\s+\[([^\]]+)\]\s+"([^"]+)"\s+(\d+)\s+(\d+)') {
+    if ($linea -match '^(\S+)\s+\S+\s+\[([^\]]+)\]\s+"([^"]+)"\s+(\d+)\s+(\d+)') {
         [PSCustomObject]@{
             IP      = $Matches[1]
             Fecha   = $Matches[2]
@@ -14,3 +14,10 @@ $Registros = Get-Content -Path $Archivo | ForEach-Object {
             Bytes   = [int]$Matches[5]
             Linea   = $linea
 }
+
+# Bash: cut -d' ' -f1 "$ARCHIVO" | sort | uniq -c | sort -nr| |head -n 5
+Write-Output "=== TOP 5 DIRECCIONES IP ==="
+$Registros | Group-Object -Property IP | Sort-Object -Property count -Descending | Select-Object -first 5 | ForEach-Object {
+    Write-Output ("{0,7} {1}" -f $_.Count, $_.Name)
+} 
+
