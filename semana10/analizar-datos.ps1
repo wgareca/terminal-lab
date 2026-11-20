@@ -21,3 +21,11 @@ $Registros | Group-Object -Property IP | Sort-Object -Property count -Descending
     Write-Output ("{0,7} {1}" -f $_.Count, $_.Name)
 } 
 
+# Bash: grep -oE '" [0-9]{3} ' "$ARCHIVO" | tr -d '" ' | sort | uniq -c
+Write-Output ""
+Write-Output "=== CONTEO POR CODIGO  DE ESTADO ==="
+$Registros | Group-Object -Property Estado | Sort-Object -Property Name | ForEach-Object {
+    Write-Output ("{0,7} {1}" -f $_.Count, $_.Name)
+}
+  
+
