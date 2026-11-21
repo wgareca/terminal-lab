@@ -30,3 +30,15 @@ function Get-EspacioPorExtension {
         Select-Object -First 5
 }
 
+# Consulta 4: Script .sh o .ps1 modificados en los ultimos 7 dias (dos cond)
+# Bash: find .. \( -name "*.sh" -o -name "*.ps1" \) -mtime -7
+function Get-ScriptsRecientes {
+    Write-Output "=== 4. SCRIPTS MODIFICADOS ULTIMOS 7 DIAS ==="
+    Get-ChildItem -Path .. -Recurse -File |
+        Where-Object { ($_.Extension -eq ".sh" -or $_.Extension -eq ".ps1") -and $_.lastWriteTime -gt (Get-Date).AddDays(-7) } |
+        Select-Object -First 5 Name, LastWriteTime
+}
+
+
+
+
