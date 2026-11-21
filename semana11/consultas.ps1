@@ -39,6 +39,41 @@ function Get-ScriptsRecientes {
         Select-Object -First 5 Name, LastWriteTime
 }
 
+# Consulta 5: Nombres unicos de procesos activos ordenados alfabeticamente
+# Bash: ps -eo comm= | sort -u | head -n 5
+function Get-ProcesosUnicos {
+    Write-Output "=== 5. PROCESOS UNICOS ORDENADOS ==="
+    Get-process |
+        Select-Object -Property Name -Unique |
+        Sort-Object -Property Name |
+        Select-Object -First 5
+
+# Consulta 6: Conteo, suma, promedio y maximo de tamano de archivos en el repo
+# Bash: find .. -type f -printf "%s\n" | awk '{s+=$1; c++} END {print c, s, s/c}'
+function Get-TotalesRepositorio {
+    Write-Output "=== 6. TOTALES DEL REPOSITORIO ==="
+    Get-ChildItem -Path .. -Recurse -File |
+        Measure-Object -Property Length -Sum -Average -Maximum |
+        Select-Object Count, sum, Average, Maximum
+}
+
+Get-LogsGrandes
+Get-TopArchivosKB
+Get-EspacioPorExtension
+Get-ScriptsRecientes
+Get-ProcesosUnicos
+Get-TotalesRepositorio
+
+
+
+
+
+
+
+
+
+
+
 
 
 
