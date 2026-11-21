@@ -9,3 +9,12 @@ function Get-LogsGrandes {
         Where-Object { $_.Extension -eq ".log" -and $_.Length -gt 1KB } |
         Select-Object -First 5 Name, Length
 }
+
+# Consulta 2: Top 5 archivos mas grandes de /var/log en KB (propiedad calculada)
+# Bash: find /var/log -type f -exec du -k {} + | sort -nr | head -n 5
+function Get-TopArchivosKB {
+    Write-Output "=== 2. TOP 5 ARCHIVOS EN KB ==="
+    Get-ChildItem -Path /var/log -Recurse -File -ErrorAction SilentlyContinue |
+        sort-Object -Property Length -Descending |
+        select-Object -First 5 Name, @{Name="KB"; Expression={[math]::Round($_.Length / 1KB, 2)}}
+}
