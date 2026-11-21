@@ -5,8 +5,8 @@
 # Bash: find /var/log -name "*.log" -size +1k
 function Get-LogsGrandes {
     Write-Output "=== 1. LOGS MAYORES A 1KB ==="
-    Get-ChildItem -Path /var/log -Recurse -File -ErrorAction SilentlyContinue |
-        Where-Object { $_.Extension -eq ".log" -and $_.Length -gt 1KB } |
+    Get-ChildItem -Path /var/log -Recurse -File -Filter "*.log" -ErrorAction SilentlyContinue |
+        Where-Object { $_.Length -gt 1KB } |
         Select-Object -First 5 Name, Length
 }
 
