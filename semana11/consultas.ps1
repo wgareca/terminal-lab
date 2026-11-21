@@ -18,3 +18,15 @@ function Get-TopArchivosKB {
         sort-Object -Property Length -Descending |
         select-Object -First 5 Name, @{Name="KB"; Expression={[math]::Round($_.Length / 1KB, 2)}}
 }
+
+# Consulta 3: Espacio ocupado por extension en el repo (agrupar y sumar por grupo)
+# Bash: sin equivalente directo en una pasada (requiere awk con array asociativo)
+function Get-EspacioPorExtension {
+    Write-Output "=== 3. ESPACIO POR EXTENSION ==="
+    Get-ChildItem -Path .. -Recurse -File | 
+        Group-Object -Property Extension |
+        Select-Object Name, Count, @{Name="KB"; Expression={[math]::Round(($_.Group | Measure-Object Length -Sum).Sum / 1KB, 2)}} |
+        Sort-Object -Property KB -Descending |
+        Select-Object -First 5
+}
+
