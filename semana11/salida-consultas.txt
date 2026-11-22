@@ -1,0 +1,6 @@
+[31;1mParserError: [0m/home/wgareca/terminal-lab/semana11/consultas.ps1:44
+[36;1mLine |[0m
+[36;1m[36;1m  44 | [0m function Get-ProcesosUnicos [36;1m{[0m
+[36;1m     | [31;1m                             ~[0m
+[36;1m[31;1m[31;1m[36;1m     | [31;1mMissing closing '}' in statement block or type definition.[0m
+[36;1m[31;1m[31;1m[36;1m[31;1m[0m
