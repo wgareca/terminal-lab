@@ -41,7 +41,7 @@ foreach ($grupo in $grupos) {
 Remove-Item -Path $TempDir -Recurse -Force -WhatIf:$false
 
 # paso 4: permisos por categoria
-if ($IsLinux) {
+if ($IsLinux -and $PSCmdlet.ShouldProcess($Destino, "Aplicar permisos")) {
     chmod 755 "$Destino"/*
     chmod 755 "$Destino"/scripts/* 2>$null
     chmod 644 "$Destino"/documentos/* "$Destino"/imagenes/* 2>$null
@@ -49,7 +49,7 @@ if ($IsLinux) {
 }
 
 # paso 5: resumen con Measure-Object y exportacion a CSV
-$resumen = foreach ($cat in $Categorias) {
+if (Test-Path $Destino) { $resumen = foreach ($cat in $Categorias) {
     $medida = Get-ChildItem -Path (Join-Path -Path $Destino -ChildPath $cat) -File |
         Measure-Object -Property Length -Sum        
     [PSCustomObject]@{
@@ -58,7 +58,7 @@ $resumen = foreach ($cat in $Categorias) {
         bytes     = [int]$medida.Sum
     }
 }
-$resumen | Export-Csv -Path "resumen.Csv" -NoTypeInformation
+$resumen | Export-Csv -Path "resumen.Csv" -NoTypeInformation }
 
 
 
