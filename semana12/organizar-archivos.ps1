@@ -42,10 +42,9 @@ Remove-Item -Path $TempDir -Recurse -Force -WhatIf:$false
 
 # paso 4: permisos por categoria
 if ($IsLinux -and $PSCmdlet.ShouldProcess($Destino, "Aplicar permisos")) {
-    chmod 755 "$Destino"/*
-    chmod 755 "$Destino"/scripts/* 2>$null
-    chmod 644 "$Destino"/documentos/* "$Destino"/imagenes/* 2>$null
-    chmod 444 "$Destino"/registros/* "$Destino"/otros/* 2>$null
+    chmod -R 755 organized
+    chmod 644 organized/documentos/* organized/imagenes/* 2>$null
+    chmod 444 organized/registros/* organized/otros/* 2>$null
 }
 
 # paso 5: resumen con Measure-Object y exportacion a CSV
