@@ -1,5 +1,5 @@
 # organizar-archivos.ps1 - Descomprime, clasifica con Group-object y aplica permisos
-[CmdlectBinding(SupportsShouldProcess)]
+[CmdletBinding(SupportsShouldProcess)]
 param()
 
 $TempDir = "/tmp/trabajo_s12"
