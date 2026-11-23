@@ -48,7 +48,8 @@ if ($IsLinux -and $PSCmdlet.ShouldProcess($Destino, "Aplicar permisos")) {
 }
 
 # paso 5: resumen con Measure-Object y exportacion a CSV
-if (Test-Path $Destino) { $resumen = foreach ($cat in $Categorias) {
+if (Test-Path $Destino) { 
+    $resumen = foreach ($cat in $Categorias) {
     $medida = Get-ChildItem -Path (Join-Path -Path $Destino -ChildPath $cat) -File |
         Measure-Object -Property Length -Sum        
     [PSCustomObject]@{
@@ -56,8 +57,9 @@ if (Test-Path $Destino) { $resumen = foreach ($cat in $Categorias) {
         Archivos  = $medida.Count
         bytes     = [int]$medida.Sum
     }
+  }
+  $resumen | Export-Csv -Path "resumen.csv" -NoTypeInformation 
 }
-$resumen | Export-Csv -Path "resumen.Csv" -NoTypeInformation }
 
 
 
