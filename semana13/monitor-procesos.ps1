@@ -11,7 +11,7 @@ $Procesos = Get-Process |
 #paso 3: proceso de mayor consumo
 $Mayor = $Procesos | Select-Object -First 1
 Write-Output "=== PROCESO DE MAYOR CONSUMO ==="
-Write-Output "PID: $($Mayor.Id) | Nombre: $($Mayor.Name) | CPU: $($Mayor.CPU) | Memoria: $(Mayor.MemoriaMB) MB"
+Write-Output "PID: $($Mayor.Id) | Nombre: $($Mayor.Name) | CPU: $($Mayor.CPU) | Memoria: $($Mayor.MemoriaMB) MB"
 
 # paso 4: Agrupacion por nombre con Group-Object
 Write-Output ""
