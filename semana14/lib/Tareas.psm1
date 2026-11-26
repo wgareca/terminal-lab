@@ -34,7 +34,7 @@ function Set-TareaEstado {
     param(
         [Parameter(Mandatory)][string]$Ruta,
         [ValidateSet("pendiente", "completada")][string]$Estado = "completada"
-    }
+    )
     $id = Read-Host "ID de la tarea a completar"
     try {
         $tareas = @(Import-Csv -Path $Ruta -ErrorAction Stop)
