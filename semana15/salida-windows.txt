@@ -1,0 +1,33 @@
+
+=== VERSION ===
+PSVersion      PSEdition
+---------      ---------
+5.1.19041.5007 Desktop
+
+=== SERVICIOS DETENIDOS ===
+Name           Status
+----           ------
+AarSvc_1aa20c4 Stopped
+AJRouter       Stopped
+ALG            Stopped
+
+=== USUARIOS LOCALES ===
+Name           Enabled
+----           -------
+Administrador  False
+DefaultAccount False
+HP             True
+
+=== ERRORES SYSTEM ===
+TimeCreated         Id
+-----------         --
+28/11/2026 13:09.22 1801
+28/11/2026 13:06.26 7000
+28/11/2026 13:06:26 7009
+
+=== REGISTRO HKCU ===
+PSChildName
+-----------
+AMD
+AppDataLow
+Apple Inc.
